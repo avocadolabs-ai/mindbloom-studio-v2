@@ -1,0 +1,47 @@
+🚀 Day 1：核心框架、场景模式与视觉定调
+“请使用 Python + Streamlit 开发 'MindBloom'。
+视觉风格重构：采用 'Inter' 字体 + Noto Sans 字体栈，背景 #FAFAFA，所有卡片 8px 圆角 + 1px #E5E5E5 边框 + 柔和阴影。侧边栏包含‘种子仓库’（历史记录）、醒目邀请链接 + 本月邀请/奖励统计 + ‘系统状态’卡片。
+多语言适配：支持7种语言，全局 line-height 1.6。
+权限系统与防护：实现 Replit Auth 获取 user_id。在 st.secrets 添加 FREE_ENABLED 和 DAILY_FREE_BUDGET_PER_USER_USD。使用 replit.database 独立记录今日 OpenAI 花费 + daily_calls。每日纽约时间00:00自动重置。所有 AI 调用前必须调用 check_user_permission 检查（Rate Limit 8秒 + 预算 + 次数 + last_call_time 存入DB）。
+AI 核心逻辑与场景搅拌：中心输入框下方增加 3 个标签选项 [💼职场汇报 | 🎓考试复习 | ✍️灵感创作] 作为 Analysis_Mode。默认 gpt-4o-mini。根据选中的 Mode 动态调整后台 Prompt（汇报重 Action Items；复习重核心考点+Quiz；创作重金句提炼）。输出必须为结构化 Markdown（1核心 + 3-5分支），限 3000 字符，并使用 @st.cache_data。
+交互：点击‘播种’后以流式打字机效果展示 AI 生成的数据卡片。
+移动优化：确保 Bento 卡片自动垂直堆叠。
+请先生成完整主页面框架，并确保 Auth + 独立预算/限制检查 + 场景模式选择逻辑生效。参考全局功能分层对比表实现权限判断。”
+📂 Day 2：深根——多源解析与极简加载
+“在 Day 1 基础上升级：
+链接解析：集成 yt-dlp 和 newspaper3k，支持 YouTube、Bilibili 及网页 URL。优先提取字幕/描述，失败时 fallback 到标题+前3000字符。
+加载动画：使用顶部线性进度条（st.progress），下方显示状态提示。
+安全防护强化：所有解析后的 AI 调用必须先执行 check_user_permission（包含预算+次数+Rate Limit）。解析成功后必须先过 OpenAI Moderation 检查。
+数据保护：所有解析文本受 3000 字符限制，并添加错误处理 + 调用日志记录。保持 Bento 风格和响应式布局一致。参考功能分层对比表对不同用户显示不同导出水印状态。”
+🌐 Day 3：国际化与平行视图（双语搅拌）
+“在现有基础上增加多语言支持与双语学习视图：
+全局多语言：侧边栏添加7种语言切换控件（保存到 user preferences），所有 UI 文本从 locales/ JSON 读取。确保切换时侧边栏系统状态不崩溃。
+双语对照/学习视图：在 AI 生成的结果卡片右上角增加一个轻量级切换开关 [默认 | 双语对照 | 词汇解析]。选择“双语对照”时，将结果以左右分栏（原文+母语）展示；选择“词汇解析”时，调用 AI 对文本中的关键专有名词/难词生成带音标的释义悬浮框或附录。
+请实现以上功能并维持 Bento 卡片的美观堆叠。参考全局原则。”
+🌸 Day 4：利器——OCR 识图与专业权限逻辑
+“开发 OCR 与权限功能：
+OCR 识别：支持图片上传（如手写笔记/黑板），调用 gpt-4o（Vision），Pro/Pro Plus 用户优先进入高优队列。
+权限与安全逻辑：非 Pro 用户尝试高阶功能时弹出全屏毛玻璃对话框（带🔒）。OCR 调用前执行 check_user_permission。OCR 成功后必须过 Moderation 检查。Free 用户超预算时，仅显示旋转 loading + 15秒倒计时提示，不实际调用大模型。
+添加调用日志记录。参考功能分层对比表实现功能与水印限制。”
+📤 Day 5：交付——知识闭环、分享图与生态同步
+“开发强大的导出与生态分发闭环：
+项目盆栽（合并）：使用 st.multiselect 选择多个历史笔记，合并为一个主题 Markdown。
+传统导出：提供 Markdown 一键复制。PPT 导出（python-pptx）与 PDF 导出（fpdf2）。Free 用户带水印+倒计时；Pro 按功能分层表解锁。
+一键视觉分享图 (Knowledge Poster)：在卡片底端增加 生成分享图 按钮。使用 PIL + qrcode 纯后端生成高颜值卡片（MindBloom Logo + 笔记金句 + 底部用户专属 ?ref=user_id 邀请二维码）。Free版带水印单一样式；Pro/Pro Plus解锁无水印及多套配色。
+生态同步 (Notion Sync)：增加 推送到 Notion 🔒 按钮。仅限 Pro Plus 用户。要求用户在设置输入 Notion API Key 和 Page ID，点击后通过 requests 调用 Notion API 写入当前笔记内容。
+安全防护：导出若涉及 AI 重新排版，先检查 Rate Limit/预算。保持所有按钮为极简线框风格。参考功能分层对比表。”
+🌵 Day 6：生态——错题归档与灰阶复习
+“强化复习体验：
+动态反馈：标记为‘难点’的卡片边框变为淡橙色。
+遗忘曲线：超过 3 天未复习的记录，标题文字颜色变淡，并在“种子仓库”提示‘重新激活（Re-active）’。
+成功反馈：完成复习或 Quiz 后播放极短科技感音效（音频文件放入 static/ 目录）。
+安全逻辑：AI 生成 Quiz 时必须执行权限检查与日志记录。参考分层表对 Pro/Pro Plus 赋予更高优先级。”
+💳 Day 7：收获——商业闭环与部署
+“完成最后准备：
+
+定价页面：使用 st.columns(4) + Bento 卡片风格制作四栏定价表。清晰展示 Free、Friend、Pro、Pro Plus，并完整呈现功能分层对比表。增加“Built by an independent developer”声明。
+加密货币支付：在 Pro 和 Pro Plus 卡片显示钱包地址、生成二维码、支付金额。增加支付凭证提交表单（TxID、金额、链名称、可选截图）。提交后存入 DB pending_activation。
+激活管理界面：增加简单激活区（输入 user_id + 选择 Pro/Pro Plus + 激活按钮），开发者手动审核后更新 DB（tier、plan、subscription_expiry）。
+邀请系统：生成 ?ref=user_id 邀请链接，处理 query_params，新用户首次登录+完成1次AI调用后给邀请人奖励（每月上限5人）。
+法律页面：实现 Terms of Service、Privacy Policy、Refund Policy（使用提供的完整模板），放在页脚和定价页底部，并支持多语言。
+全局优化：确保移动端自适应，所有 AI 调用点都执行 check_user_permission、Moderation + Rate Limit 检查。项目全局定位为全球工具。”

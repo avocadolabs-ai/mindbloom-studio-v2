@@ -1,0 +1,192 @@
+
+#44 - Add multiple-choice answer format to chat quiz cards
+What & Why
+The first version of InlineChatQuiz only supports open-ended text answers. Multiple-choice questions (A/B/C/D) are more familiar to users for vocabulary or concept-recall questions and require less typing, especially on mobile.
+
+Done looks like
+The backend quiz generation endpoint (/api/chat/quiz) can return questions with a choices array
+InlineChatQuiz detects whether a question has choices and renders labeled radio buttons instead of a textarea
+Submitting an answer works the same way — wrong answers still get archived to notes
+Relevant files
+src/components/InlineChatQuiz.tsx — add choice rendering branch
+server/exam.py — update _CONTENT_QUESTION_SYSTEM prompt to optionally include choices
+server/main.py — update ChatQuizRequest to accept a question_format param
+Dependencies
+
+聊天栏出题变交互式答题卡
+Open task
+feat: Interactive quiz cards in chat panel (Task #43).
+
+
+
+Show previous messages
+
+2 messages & 2 actions
+
+Worked for 1 minute
+
+Attached Image
+这些功能要保留吗？是否有必要保留。还是直接删了
+
+11 hours ago
+
+1 message & 1 action
+先删掉吧
+
+11 hours ago
+
+2 messages & 7 actions
+
+Worked for 44 seconds
+
+Started task
+删除「一键二创」快捷功能（写推文 / 写自媒体文案 / 转商业简报）
+title: 删除「一键二创」快捷功能（写推文 / 写自媒体文案 / 转商业简报）
+删除一键二创功能
+背景
+结果面板下方的"一键二创"三个快捷按钮（写推文、写自媒体文案、转商业简报）与 MindBloom 学习工具定位不符，用户决定删除，保持产品聚焦。
+
+需要修改的文件
+逻辑层
+src/lib/api.ts — 从 ApiScenario 联合类型中删除 "thread_x" | "social_video" | "brief"
+src/lib/store.tsx — 同上，删除同名类型成员
+组件层
+src/components/ResultPanel.tsx
+
+删除 QuickScenario 类型、QuickAction 接口、QUICK_ACTIONS 常量
+删除 Props 中的 onQuickAction?: (scenario: QuickScenario) => void
+删除组件函数参数中的 onQuickAction
+删除 UI 中的"一键二创"区块（hasContent && !loading && onQuickAction && (...) 块）
+删除第 914 行附近对 thread_x/social_video/brief scenario 的特殊处理分支
+清理不再使用的图标导入（Twitter, Video, BarChart2）
+src/pages/Index.tsx
+
+删除 handleQuickAction 函数
+删除传给 <ResultPanel> 的 onQuickAction={handleQuickAction} prop
+src/components/ScenarioInput.tsx
+
+检查第 132 行附近 return "brief" 的上下文，若仅服务于一键二创则一并删除或改为合适默认值
+i18n（7 个语言文件全部）
+删除以下 key：qaThread、qaSocial、qaBrief、qaThreadDesc、qaSocialDesc、qaBriefDesc
+
+src/locales/zh.json
+src/locales/en.json
+src/locales/es.json
+src/locales/vi.json
+src/locales/id.json
+src/locales/th.json
+src/locales/lo.json
+Done 标准
+结果面板下方不再出现"一键二创"区块
+TypeScript 编译无报错（npx tsc --noEmit 通过）
+其余功能（生成、保存笔记、历史记录等）正常运作
+
+View plan
+
+Checkpoint made
+11 hours ago
+
+9 messages & 51 actions
+
+Worked for 4 minutes
+AvocadoLabs started: Show Smart Auto routing stats inside the admin dashboard
+
+Attached Image
+这个节目在电脑版里看不到了。是不是删掉了，你觉得要保留在电脑版里吗？手机版看得到的。保留的话是不是Free 5credit，Pro 30 credit， proplus 50 credit那种？
+
+10 hours ago
+
+5 messages & 30 actions
+
+Checkpoint made
+10 hours ago
+
+Worked for 1 minute
+
+Attached Image
+如果在聊天框这里设置成可以与AI对话，并让AI给你做任何工作。你觉得符不符合这个产品的定位？
+
+10 hours ago
+
+1 message & 1 action
+对。我的意思就是聚焦学习对话。那创造和创造呢 你不加吗
+
+10 hours ago
+
+1 message & 1 action
+我们的产品的Slogan是Your AI for study, exams, writing and creation嘛，你觉得还有哪些可以增加AI Mode进去？学习对话肯定是其中之一是吧？
+
+2 hours ago
+
+1 message & 1 action
+如果把学习对话、写作辅导、创作工坊加进去的话，去对比市面上的竞品，你觉得能竞争过人家吗
+
+2 hours ago
+
+1 message & 1 action
+新加的三个 mode 了以后，Mindbloom是如何定义将AI驱动的学习伴侣工具呢？
+
+2 hours ago
+
+1 message & 1 action
+这新的三个新 mode ，还能优化到什么程度？
+
+2 hours ago
+
+1 message & 1 action
+但据我所知尤其是现代人用AI是为了节省他们的时间，也就是说他们只想拿到结果。你认同这个观点吗
+
+1 hour ago
+
+1 message & 1 action
+结合你的建议“两者都给”的AI功能应该是什么样子的？现有的功能难道要优化吗？新功能呢
+
+1 hour ago
+
+1 message & 1 action
+
+Attached Image
+说到AI出考题的逻辑后，我刚刚测试了一下让AI根据生成的内容来出5到考题，但是界面没有出能够填答案的地方，以及填写答案后是对是错，并解答也没有。是不是还要继续改进？
+
+1 hour ago
+
+4 messages & 14 actions
+
+Proposed 1 task
+
+Worked for 2 minutes
+AvocadoLabs started: 聊天栏出题变交互式答题卡
+所以现在包括要新增加和现有要优化的Mode，是否还有其他的体验缺口？
+
+1 hour ago
+
+1 message & 1 action
+我觉得新mode就暂时不用增加，反而会造成麻烦。
+
+41 minutes ago
+
+1 message & 1 action
+优先级 缺口 理由
+高 新用户引导 获客后留住用户的第一关
+高 笔记/历史搜索 老用户黏性核心
+中 复习提醒机制 学习产品差异化的关键
+中 免费到付费的升级体验 直接影响营收
+中 跨 mode 上下文保持 减少操作摩擦 --- 如果改进这5项工作会消耗多少credit?
+
+38 minutes ago
+
+Planning feature implementation estimations (19 seconds)
+这是个很实际的问题。我按照每项改动的工作量来估算（工作量越大 = 消耗越多）：
+
+缺口	复杂度	估算原因
+免费→付费升级体验	⚡ 低	主要是调整现有的对话框和提示文案，不需要新架构
+新用户引导	🔵 中	新建引导组件 + 7个语言文件 + 首次打开逻辑
+笔记/历史搜索	🔵 中	前端搜索栏 + 后端搜索接口，逻辑相对独立
+复习提醒机制	🔵 中	如果只做 app 内提醒徽章（有X条待复习）成本低；如果做浏览器推送通知成本高很多
+跨 mode 上下文保持	🔴 高	需要改状态管理、多个组件之间传递内容，牵涉面广
+建议的做法：
+
+先做低成本高价值的：
+
+升级体验（最低成本，直接影响营收）
+新用户引导（一次性投入，影响所有新用户留存）

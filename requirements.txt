@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+openai
+yt-dlp
+newspaper3k
+python-pptx
+fpdf2
+pillow
+pytz
+replit
+anthropic
+lxml-html-clean
+youtube-transcript-api
+genanki
+aiofiles
+python-multipart
+python-dotenv

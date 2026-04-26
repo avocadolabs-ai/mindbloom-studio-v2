@@ -1,0 +1,87 @@
+modules = ["nodejs-20", "web", "python-3.11"]
+[agent]
+expertMode = true
+
+[nix]
+channel = "stable-25_05"
+packages = ["freetype", "lcms2", "libimagequant", "libjpeg", "libtiff", "libwebp", "libxcrypt", "openjpeg", "tcl", "tk", "zlib"]
+
+[deployment]
+deploymentTarget = "autoscale"
+run = ["bash", "start.sh"]
+build = ["bash", "-c", "npm run build"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Backend API"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[workflows.workflow.metadata]
+outputType = "webview"
+
+[[workflows.workflow]]
+name = "Backend API"
+author = "agent"
+
+[workflows.workflow.metadata]
+outputType = "console"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python -m uvicorn server.main:app --host 0.0.0.0 --port 8000 --reload"
+waitForPort = 8000
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 5001
+externalPort = 3000
+
+[[ports]]
+localPort = 5002
+externalPort = 3001
+
+[[ports]]
+localPort = 8000
+externalPort = 8000
+
+[userenv]
+
+[userenv.shared]
+MODERATION_ENABLED = "true"
+VITE_FIREBASE_API_KEY = "AIzaSyAUCr00dDe21KMg7cwR-qw5IfiSLo-_48Q"
+VITE_FIREBASE_AUTH_DOMAIN = "mindbloom-ai-5ad89.firebaseapp.com"
+VITE_FIREBASE_PROJECT_ID = "mindbloom-ai-5ad89"
+VITE_FIREBASE_STORAGE_BUCKET = "mindbloom-ai-5ad89.firebasestorage.app"
+VITE_FIREBASE_MESSAGING_SENDER_ID = "256095078559"
+VITE_FIREBASE_APP_ID = "1:256095078559:web:37c517140de86e88f83aaa"
+
+[userenv.development]
+TEST_UNLIMITED = "1"
+DEV_TIER = "Proplus"
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
